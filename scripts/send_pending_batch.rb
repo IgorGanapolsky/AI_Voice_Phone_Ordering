@@ -11,12 +11,15 @@ ROOT = File.expand_path("..", __dir__)
 LEADS_PATH = File.join(ROOT, "sales", "lead_tracker.csv")
 SENT_LOCK_PATH = File.join(ROOT, "sales", "sent_lock.csv")
 LOG_DIR = File.join(ROOT, "reports", "gtm", "2026-05-06-money-today")
-MAILING_ADDRESS = "11909 Glenmore Dr, Coral Springs, FL 33071"
 PHONE = "201 639 1534"
 DEMO_URL = "https://igorganapolsky.github.io/AI_Voice_Phone_Ordering/"
 AUDIT_URL = "https://buy.stripe.com/eVq8wPaiEcXAf0l5e33sI17"
 LIMIT = Integer(ENV.fetch("LIMIT", "1"))
 DRY_RUN = ENV["CONFIRM_SEND"] != "YES"
+
+# Marketing emails need a postal address. Set it privately; never commit one.
+MAILING_ADDRESS = ENV.fetch("OUTREACH_MAILING_ADDRESS", "").strip
+abort "Not sending: set OUTREACH_MAILING_ADDRESS first (do not commit it)." if !DRY_RUN && MAILING_ADDRESS.empty?
 
 def read_csv(path)
   content = File.binread(path).force_encoding("UTF-8").encode("UTF-8", invalid: :replace, undef: :replace)
